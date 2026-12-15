@@ -4,9 +4,9 @@ version = 4
 
 [[package]]
 name = "autocfg"
-version = "1.5.1"
+version = "1.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
 
 [[package]]
 name = "bitflags"
@@ -147,7 +147,7 @@ dependencies = [
 [[package]]
 name = "tile-render-shaders"
 version = "0.1.0"
-source = "git+ssh://git@github.com/sirati/tilerenderer.git?rev=6941948fc77ad310c9021df6f01374be9d3a23fc#6941948fc77ad310c9021df6f01374be9d3a23fc"
+source = "git+https://github.com/sirati/tilerenderer.git?rev=da6054e0d51c03472ed51fcbd080ebf3c0b12c91#da6054e0d51c03472ed51fcbd080ebf3c0b12c91"
 dependencies = [
  "spirv-std",
  "tile-render-shared",
@@ -156,7 +156,7 @@ dependencies = [
 [[package]]
 name = "tile-render-shared"
 version = "0.1.0"
-source = "git+ssh://git@github.com/sirati/tilerenderer.git?rev=6941948fc77ad310c9021df6f01374be9d3a23fc#6941948fc77ad310c9021df6f01374be9d3a23fc"
+source = "git+https://github.com/sirati/tilerenderer.git?rev=da6054e0d51c03472ed51fcbd080ebf3c0b12c91#da6054e0d51c03472ed51fcbd080ebf3c0b12c91"
 dependencies = [
  "bytemuck",
 ]

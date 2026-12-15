@@ -13,8 +13,8 @@ version = "0.1.0"
 pollster = "0.4"
 
 [workspace.dependencies.tile-render]
-git = "ssh://git@github.com/sirati/tilerenderer.git"
-rev = "6941948fc77ad310c9021df6f01374be9d3a23fc"
+git = "https://github.com/sirati/tilerenderer.git"
+rev = "da6054e0d51c03472ed51fcbd080ebf3c0b12c91"
 
 [workspace.dependencies.bytemuck]
 version = "1.24"
@@ -43,5 +43,5 @@ opt-level = 2
 [patch.crates-io]
 
 [patch.crates-io.wgpu-hal]
-git = "ssh://git@github.com/sirati/tilerenderer.git"
-rev = "6941948fc77ad310c9021df6f01374be9d3a23fc"
+git = "https://github.com/sirati/tilerenderer.git"
+rev = "da6054e0d51c03472ed51fcbd080ebf3c0b12c91"
