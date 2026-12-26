@@ -147,7 +147,7 @@ dependencies = [
 [[package]]
 name = "tile-render-shaders"
 version = "0.1.0"
-source = "git+https://github.com/sirati/tilerenderer.git?rev=da6054e0d51c03472ed51fcbd080ebf3c0b12c91#da6054e0d51c03472ed51fcbd080ebf3c0b12c91"
+source = "git+https://github.com/sirati/tilerenderer.git?rev=6c27ad0f750c45127dd50e806b6f604fab5bb131#6c27ad0f750c45127dd50e806b6f604fab5bb131"
 dependencies = [
  "spirv-std",
  "tile-render-shared",
@@ -156,7 +156,7 @@ dependencies = [
 [[package]]
 name = "tile-render-shared"
 version = "0.1.0"
-source = "git+https://github.com/sirati/tilerenderer.git?rev=da6054e0d51c03472ed51fcbd080ebf3c0b12c91#da6054e0d51c03472ed51fcbd080ebf3c0b12c91"
+source = "git+https://github.com/sirati/tilerenderer.git?rev=6c27ad0f750c45127dd50e806b6f604fab5bb131#6c27ad0f750c45127dd50e806b6f604fab5bb131"
 dependencies = [
  "bytemuck",
 ]

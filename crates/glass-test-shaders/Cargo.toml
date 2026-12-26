@@ -14,7 +14,7 @@ crate-type = ["dylib", "lib"]
 
 [dependencies.tile-render-shaders]
 git = "https://github.com/sirati/tilerenderer.git"
-rev = "da6054e0d51c03472ed51fcbd080ebf3c0b12c91"
+rev = "6c27ad0f750c45127dd50e806b6f604fab5bb131"
 
 [dependencies.glass-shaders]
 path = "../glass-shaders"

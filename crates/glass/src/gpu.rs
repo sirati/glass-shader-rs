@@ -98,7 +98,7 @@ impl State {
     }
 
     /// The pipeline running `fragment` drawing into `format`, made when first needed.
-    fn pipeline(&self, device: &wgpu::Device, format: wgpu::TextureFormat, copy: bool) -> wgpu::RenderPipeline {
+    fn pipeline(&self, device: &wgpu::Device, pipeline_cache: Option<&wgpu::PipelineCache>, format: wgpu::TextureFormat, copy: bool) -> wgpu::RenderPipeline {
         let (pipelines, layout, fragment, label) = if copy {
             (&self.copy_pipelines, &self.copy_pipeline_layout, "lens_copy_fs", "screen copy lens")
         } else {
@@ -109,7 +109,7 @@ impl State {
             label: Some(&format!("{label} {format:?}")), layout: Some(layout),
             vertex: wgpu::VertexState { module: &self.shader, entry_point: Some("lens_vs"), compilation_options: Default::default(), buffers: &[] },
             fragment: Some(wgpu::FragmentState { module: &self.shader, entry_point: Some(fragment), compilation_options: Default::default(), targets: &[Some(wgpu::ColorTargetState { format, blend: None, write_mask: wgpu::ColorWrites::ALL })] }),
-            primitive: Default::default(), depth_stencil: None, multisample: Default::default(), multiview_mask: None, cache: None,
+            primitive: Default::default(), depth_stencil: None, multisample: Default::default(), multiview_mask: None, cache: pipeline_cache,
         });
         pipelines.borrow_mut().push((format, pipeline.clone()));
         pipeline
@@ -197,7 +197,7 @@ impl ViewEffect for State {
     fn after_view(&mut self, cx: &EffectContext<'_>, encoder: &mut wgpu::CommandEncoder, canvas: &wgpu::Texture, camera: &Camera, view: usize) {
         let Some((v, params)) = self.drawing.take().filter(|(v, _)| *v == view) else { return };
         self.capture(encoder, canvas, params, v, false);
-        let pipeline = self.pipeline(cx.device, canvas.format(), false);
+        let pipeline = self.pipeline(cx.device, cx.pipeline_cache, canvas.format(), false);
         let target = canvas.create_view(&Default::default());
         self.draw_with(cx.device, encoder, &pipeline, &target, camera, params, cx.slot, v, None, cx.timed(|| format!("v{v} lens rim")));
         self.capture(encoder, canvas, params, v, true);
@@ -209,7 +209,7 @@ impl ViewEffect for State {
         let scale = present.zoom.0.max(1) as f32 / present.zoom.1.max(1) as f32;
         if scale == 1.0 && present.at == (0, 0) { return; }
         let canvas = target.create_view(&Default::default());
-        let pipeline = self.pipeline(cx.device, target.format(), false);
+        let pipeline = self.pipeline(cx.device, cx.pipeline_cache, target.format(), false);
         for &(view, camera, mut p) in &self.active {
             p.x = p.x * scale + present.at.0 as f32;
             p.y = p.y * scale + present.at.1 as f32;
@@ -238,8 +238,9 @@ impl ViewEffect for State {
         let factor = n as f32 / d as f32;
         let mut params = CopyLensParams { src_x: placement.src.0, src_y: placement.src.1, dst_x: placement.dst.0, dst_y: placement.dst.1,
             zoom_num: placement.zoom.0, zoom_den: placement.zoom.1, bits: cx.bits, quantized_float: cx.quantized_float, ..Default::default() };
-        params.lens_width = (copy.source[2] as u32 * copy.zoom.0).div_ceil(copy.zoom.1) as f32 * factor;
-        params.lens_height = (copy.source[3] as u32 * copy.zoom.0).div_ceil(copy.zoom.1) as f32 * factor;
+        let (cn, cd) = (copy.zoom.0.max(1), copy.zoom.1.max(1));
+        params.lens_width = (copy.source[2].max(0) as u32 * cn).div_ceil(cd) as f32 * factor;
+        params.lens_height = (copy.source[3].max(0) as u32 * cn).div_ceil(cd) as f32 * factor;
         params.lens_radius = lens.radius * factor;
         params.lens_rim = lens.rim * factor;
         params.lens_glass = u32::from(lens.glass);
@@ -263,7 +264,7 @@ impl ViewEffect for State {
             wgpu::BindGroupEntry { binding: 0, resource: wgpu::BindingResource::TextureView(&source) },
             wgpu::BindGroupEntry { binding: 1, resource: wgpu::BindingResource::Buffer(wgpu::BufferBinding { buffer: &self.copy_params[cx.slot], offset: 0, size: NonZeroU64::new(size_of::<CopyLensParams>() as u64) }) },
         ] });
-        pass.set_pipeline(&self.pipeline(cx.device, placement.format, true));
+        pass.set_pipeline(&self.pipeline(cx.device, cx.pipeline_cache, placement.format, true));
         pass.set_bind_group(0, &group, &[offset as u32]);
         pass.set_scissor_rect(x0 as u32, y0 as u32, (x1 - x0) as u32, (y1 - y0) as u32);
         pass.draw(0..3, 0..1);
