@@ -17,4 +17,4 @@ workspace = true
 
 [build-dependencies.shader-build]
 git = "https://github.com/sirati/tilerenderer.git"
-rev = "6c27ad0f750c45127dd50e806b6f604fab5bb131"
+rev = "e20a05ab4e41d72033327915162a2f5c563fa18c"
