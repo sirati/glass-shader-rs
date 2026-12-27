@@ -22,7 +22,7 @@ fn entries(bytes: &[u8]) -> Vec<String> {
 fn compiled_module_contains_only_its_owned_effect_entry_points() {
     for (bytes, dual) in [(glass_test_spirv::SPIRV, true), (glass_test_spirv::SPIRV_FALLBACK, false)] {
         let found = entries(bytes);
-        for required in ["tile_vs", "tile_fs", "output_fs", "lens_vs", "lens_fs", "lens_copy_fs"] {
+        for required in ["tile_vs", "tile_fs", "output_fs", "tile_motion_cs", "lens_vs", "lens_fs", "lens_copy_fs"] {
             assert!(found.iter().any(|name| name == required), "missing {required}: {found:?}");
         }
         for forbidden in ["painted_fs"] {
